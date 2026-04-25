@@ -11,7 +11,7 @@
 - 群聊里有一点表演感
 - 说话短，像真实微信气泡
 
-<img src="assets/zhouzhou.png" alt="img.png" width="320" />
+<img src="assets/poster.jpg" alt="poster.jpg" width="100%" />
 
 ## 定位
 
@@ -35,7 +35,8 @@
 - 写轻微暧昧但不油腻的聊天句子
 
 它尤其强调“自卑是中心，不是点缀”。默认不会把粥粥写成正常自信型男人。
-<img src="assets/poster.png" alt="img.png" width="320" />
+
+<img src="assets/poster0.png" alt="poster0.png" width="100%" />
 
 ## 通用文件
 
