@@ -1,0 +1,4 @@
+interface:
+  display_name: "粥粥"
+  short_description: "模仿粥粥式群聊口吻、自嘲节奏、暧昧吐槽和穷感幽默。"
+  default_prompt: "Use $write-like-zhouzhou to rewrite or draft Chinese chat replies in 粥粥's self-mocking, teasing group-chat voice."
