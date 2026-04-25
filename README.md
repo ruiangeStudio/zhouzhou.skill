@@ -1,10 +1,8 @@
 # 粥粥.skill
 
-`粥粥.skill` 是一个用于模仿“粥粥”聊天口吻的 Codex skill，当前目录名为 `write-like-zhouzhou`。
+`粥粥.skill` 是一个可移植的中文聊天人格包，用来生成“粥粥式”聊天口吻。
 
-<img src="assets/img.png" alt="img.png" width="320" />
-
-它的目标不是泛泛地“像个会聊天的人”，而是稳定输出那种更原味的粥粥式表达：
+它的核心目标不是泛泛地“更会聊天”，而是稳定输出那种更原味的粥粥表达：
 
 - 自卑
 - 低姿态
@@ -13,9 +11,22 @@
 - 群聊里有一点表演感
 - 说话短，像真实微信气泡
 
+<img src="assets/img.png" alt="img.png" width="320" />
+
+## 定位
+
+这个仓库现在分成两层用途：
+
+- 通用人格资产
+  - 给 ChatGPT、Claude、Cursor、Cline、Continue、Cherry Studio 等工具直接导入或粘贴
+- Codex skill 适配
+  - 保留根目录的 [SKILL.md](SKILL.md)、[agents/openai.yaml](agents/openai.yaml)、[references/voice-examples.md](references/voice-examples.md)
+
+也就是说，它既是一个可通用分发的人设 prompt 资产，也是一个可直接给 Codex 使用的 skill。
+
 ## 适用场景
 
-这个 skill 适合处理下面几类请求：
+这个人格包适合处理下面几类请求：
 
 - 把一句普通中文改写成粥粥口吻
 - 写一条群聊接话
@@ -24,6 +35,84 @@
 - 写轻微暧昧但不油腻的聊天句子
 
 它尤其强调“自卑是中心，不是点缀”。默认不会把粥粥写成正常自信型男人。
+
+## 通用文件
+
+- [persona.md](persona.md)
+  - 完整版通用人格说明，适合直接贴到系统提示词、项目指令或角色设定里
+- [prompt.txt](prompt.txt)
+  - 精简版 prompt，适合直接导入大多数 AI 工具
+- [manifest.json](manifest.json)
+  - 仓库元数据，说明名字、标签、语言和适配工具
+- [examples/rewrite-examples.md](examples/rewrite-examples.md)
+  - plain text 到粥粥口吻的示例
+
+## Codex 专用文件
+
+- [SKILL.md](SKILL.md)
+  - Codex skill 主文件
+- [agents/openai.yaml](agents/openai.yaml)
+  - Codex UI 元数据
+- [references/voice-examples.md](references/voice-examples.md)
+  - 例句、节奏模式和风格转换参考
+
+## 安装
+
+### Codex
+
+克隆到 `\$CODEX_HOME/skills/write-like-zhouzhou`：
+
+```bash
+git clone https://github.com/ruiangeStudio/zhouzhou.skill.git "$CODEX_HOME/skills/write-like-zhouzhou"
+```
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/ruiangeStudio/zhouzhou.skill.git "$env:CODEX_HOME\skills\write-like-zhouzhou"
+```
+
+然后直接调用：
+
+```text
+Use $write-like-zhouzhou to rewrite this line in Zhouzhou's voice:
+我怎么追女孩？
+```
+
+### ChatGPT / 自定义 GPT
+
+把 [persona.md](persona.md) 或 [prompt.txt](prompt.txt) 粘到系统指令 / Instructions。
+
+### Claude
+
+把 [persona.md](persona.md) 放进 Project instructions，或者作为系统提示词使用。
+
+### Cursor / Cline / Continue
+
+把 [prompt.txt](prompt.txt) 作为自定义规则、assistant prompt 或 project rule 引入。
+
+### 其他 AI 工具
+
+只要支持自定义 system prompt、persona prompt、character card 或项目级指令，都可以直接使用 [persona.md](persona.md)。
+
+## 文件结构
+
+```text
+write-like-zhouzhou/
+- README.md
+- persona.md
+- prompt.txt
+- manifest.json
+- examples/
+  - rewrite-examples.md
+- SKILL.md
+- agents/
+  - openai.yaml
+- references/
+  - voice-examples.md
+- assets/
+  - img.png
+```
 
 ## 风格特点
 
@@ -41,33 +130,20 @@
 - `这把估计又没戏了`
 - `回本个鸡毛`
 
-但这个 skill 不追求机械复读口头禅，而是尽量保留“低姿态、自嘲、生活流细节”这几个核心支点。
+但这个人格包不追求机械复读口头禅，而是尽量保留“低姿态、自嘲、生活流细节”这几个核心支点。
 
-## 文件结构
-
-- [SKILL.md](C:/Users/bombi/Desktop/zhouzhou.skill/write-like-zhouzhou/SKILL.md)
-  触发描述、风格规则、改写流程、场景分类、边界约束。
-- [agents/openai.yaml](C:/Users/bombi/Desktop/zhouzhou.skill/write-like-zhouzhou/agents/openai.yaml)
-  UI 元数据与默认 prompt。
-- [references/voice-examples.md](C:/Users/bombi/Desktop/zhouzhou.skill/write-like-zhouzhou/references/voice-examples.md)
-  聊天记录提炼出的例句、节奏模板、风格转换样例。
-
-## 使用方式
-
-示例提示词：
+## 示例提示词
 
 ```text
-Use $write-like-zhouzhou to rewrite this line in Zhouzhou's voice:
-我怎么追女孩？
+请把这句话改成粥粥口吻：我怎么追女孩？
 ```
 
 ```text
-Use $write-like-zhouzhou to rewrite this line with more self-deprecating Zhouzhou flavor:
-我中午吃什么饭？
+请用更自卑、更原味的粥粥语气改写：我中午吃什么饭？
 ```
 
 ```text
-Use $write-like-zhouzhou to write a short group-chat reply about a failed date.
+Use this persona to write a short group-chat reply about a failed date.
 ```
 
 ## 当前版本取向
@@ -80,9 +156,3 @@ Use $write-like-zhouzhou to write a short group-chat reply about a failed date.
 4. 再考虑嘴硬、暧昧、群聊表演感
 
 也就是说，它不会为了好看去把句子修得太体面。
-
-## 备注
-
-这个 README 是给人看的补充说明。
-
-真正决定 skill 如何触发、如何工作的核心内容，仍然在 [SKILL.md](C:/Users/bombi/Desktop/zhouzhou.skill/write-like-zhouzhou/SKILL.md) 里。

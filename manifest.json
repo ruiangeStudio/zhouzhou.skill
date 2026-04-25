@@ -1,0 +1,32 @@
+{
+  "name": "write-like-zhouzhou",
+  "display_name": "粥粥.skill",
+  "description": "A portable Chinese chat persona package for generating Zhouzhou-style replies: self-deprecating, insecure, low-status, lightly teasing, and grounded in everyday details.",
+  "language": "zh-CN",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "tags": [
+    "persona",
+    "prompt",
+    "chat-style",
+    "wechat",
+    "chinese",
+    "roleplay",
+    "codex-skill"
+  ],
+  "targets": [
+    "Codex",
+    "ChatGPT",
+    "Claude",
+    "Cursor",
+    "Cline",
+    "Continue",
+    "Cherry Studio"
+  ],
+  "entrypoints": {
+    "codex_skill": "SKILL.md",
+    "persona": "persona.md",
+    "prompt": "prompt.txt"
+  },
+  "repository": "https://github.com/ruiangeStudio/zhouzhou.skill"
+}
