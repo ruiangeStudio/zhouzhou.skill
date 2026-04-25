@@ -58,6 +58,40 @@
 
 ## 安装
 
+### skills.sh CLI
+
+如果对方已经在用 `skills.sh` 生态，最直接的安装方式就是：
+
+```bash
+npx skills add ruiangeStudio/zhouzhou.skill
+```
+
+也可以用完整 GitHub URL：
+
+```bash
+npx skills add https://github.com/ruiangeStudio/zhouzhou.skill
+```
+
+只装到指定 agent：
+
+```bash
+npx skills add ruiangeStudio/zhouzhou.skill -a codex
+```
+
+安装到多个 agent：
+
+```bash
+npx skills add ruiangeStudio/zhouzhou.skill -a codex -a claude-code -a cursor
+```
+
+先只查看仓库里有哪些 skill：
+
+```bash
+npx skills add ruiangeStudio/zhouzhou.skill --list
+```
+
+这个仓库根目录已经包含合法的 `SKILL.md`，所以 `skills.sh` CLI 可以直接发现并安装它。
+
 ### Codex
 
 克隆到 `\$CODEX_HOME/skills/write-like-zhouzhou`：
@@ -156,3 +190,23 @@ Use this persona to write a short group-chat reply about a failed date.
 4. 再考虑嘴硬、暧昧、群聊表演感
 
 也就是说，它不会为了好看去把句子修得太体面。
+
+## 兼容说明
+
+这个仓库兼容 `skills.sh` 的原因很简单：
+
+- 根目录有合法的 [SKILL.md](SKILL.md)
+- `SKILL.md` frontmatter 包含 `name` 和 `description`
+- 仓库公开可访问
+
+根据 `skills.sh` CLI 文档，它支持：
+
+- GitHub shorthand：`owner/repo`
+- 完整 GitHub URL
+- 仓库内某个 skill 的直链路径
+- 指定 agent 安装
+
+参考：
+
+- [skills.sh CLI Docs](https://skills.sh/docs/cli)
+- [vercel-labs/skills README](https://github.com/vercel-labs/skills)
